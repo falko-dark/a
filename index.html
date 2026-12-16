@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6d4632">
+<title>Minha Colagem de Fotos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#33251e;--paper:#fffdf8;--accent:#a56c42}
+*{box-sizing:border-box}
+body{margin:0;background:#f1ece5;color:var(--ink);font-family:"DM Sans",sans-serif}
+header{padding:26px 20px 18px;text-align:center}
+h1{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 7px}
+header p{margin:0;color:#77685e;font-size:.95rem}
+main{width:min(1180px,96vw);margin:0 auto 38px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;align-items:start}
+.preview-wrap{background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 35px #4b342014}
+#stage{position:relative;width:100%;aspect-ratio:1536/1404;overflow:hidden;background:
+ repeating-linear-gradient(90deg,#7d513a 0 5px,#b78362 5px 10px,#d1a184 10px 13px,#8b5e45 13px 17px);
+ isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;z-index:0;background:
+ radial-gradient(ellipse at 50% 50%,transparent 48%,#42281745 100%),
+ repeating-linear-gradient(90deg,transparent 0 24px,#f3d3b122 25px 27px,transparent 28px 43px)}
+#ornament{position:absolute;inset:1.5%;width:97%;height:97%;z-index:1;opacity:.72;pointer-events:none}
+.photo{position:absolute;z-index:2;background:var(--paper);padding:1.05% 1.05% 5.8%;box-shadow:0 5px 12px #24150f66,0 1px 2px #24150f55;cursor:pointer;transition:filter .15s}
+.photo:hover{filter:brightness(1.04)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,#e5ded4,#cfc2b4)}
+.photo .hint{position:absolute;inset:0 0 0 0;display:flex;align-items:center;justify-content:center;color:#75665b;font-size:clamp(8px,1.2vw,15px);text-align:center;padding:8px;pointer-events:none}
+.photo.has-image .hint{display:none}
+.photo input{display:none}
+.p1{left:6%;top:8%;width:22%;height:27%;transform:rotate(6deg)}
+.p2{left:27%;top:5%;width:22%;height:27%;transform:rotate(-7deg)}
+.p3{left:48%;top:6%;width:22%;height:27%;transform:rotate(6deg)}
+.p4{left:70%;top:8%;width:22%;height:27%;transform:rotate(-7deg)}
+.p5{left:4%;top:33%;width:23%;height:34%;transform:rotate(-9deg)}
+.p6{left:26%;top:32%;width:23%;height:33%;transform:rotate(-4deg)}
+.p7{left:47%;top:32%;width:24%;height:34%;transform:rotate(6deg)}
+.p8{left:71%;top:35%;width:24%;height:34%;transform:rotate(8deg)}
+.p9{left:24%;top:64%;width:25%;height:31%;transform:rotate(-8deg)}
+.p10{left:52%;top:65%;width:25%;height:31%;transform:rotate(7deg)}
+.side{background:#fff;border-radius:16px;padding:18px;box-shadow:0 8px 28px #4b342012;position:sticky;top:15px}
+.side h2{font-size:1rem;margin:0 0 8px}
+.side p{font-size:.85rem;color:#76685f;line-height:1.5;margin:0 0 14px}
+.slot-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:1px solid #e6ded5;background:#faf8f5;border-radius:9px;padding:9px 7px;font:500 .78rem "DM Sans";color:#55473e;cursor:pointer}
+.slot:hover{border-color:#ad7956;background:#f7eee7}
+.slot.done{background:#edf4eb;border-color:#b8cfb1}
+.actions{display:grid;gap:9px;margin-top:16px}
+button.action{border:0;border-radius:10px;padding:12px 14px;font:700 .9rem "DM Sans";cursor:pointer}
+#download{background:#68432f;color:#fff}
+#reset{background:#f0eae4;color:#59483d}
+.note{font-size:.75rem!important;margin-top:12px!important}
+@media(max-width:800px){main{grid-template-columns:1fr;width:min(720px,96vw)}.side{position:static}.slot-list{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:480px){.preview-wrap{padding:6px;border-radius:10px}.slot-list{grid-template-columns:repeat(2,1fr)}.side{padding:14px}}
+</style>
+</head>
+<body>
+<header><h1>Minha colagem de fotos</h1><p>Toque em uma moldura para escolher uma foto e montar sua composição.</p></header>
+<main>
+  <section class="preview-wrap">
+    <div id="stage" aria-label="Prévia da colagem com dez molduras">
+      <svg id="ornament" viewBox="0 0 1000 914" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#4a2818" stroke-width="5" stroke-linecap="round" opacity=".9">
+          <path d="M35 170 C5 130 30 90 70 112 C105 132 75 170 50 153 C30 140 50 120 63 135 M965 170 C995 130 970 90 930 112 C895 132 925 170 950 153 C970 140 950 120 937 135"/>
+          <path d="M85 70 C115 20 170 30 150 72 C135 100 105 78 125 60 C140 48 155 62 145 72 M915 70 C885 20 830 30 850 72 C865 100 895 78 875 60 C860 48 845 62 855 72"/>
+          <path d="M40 735 C10 780 40 820 80 790 C110 765 80 735 58 755 C40 770 58 790 72 778 M960 735 C990 780 960 820 920 790 C890 765 920 735 942 755 C960 770 942 790 928 778"/>
+          <path d="M75 830 C25 800 15 870 65 875 C105 880 110 840 80 842 C55 844 60 865 78 862 M925 830 C975 800 985 870 935 875 C895 880 890 840 920 842 C945 844 940 865 922 862"/>
+          <path d="M210 35 C180 5 215 -5 235 20 C250 40 230 58 215 42 M790 35 C820 5 785 -5 765 20 C750 40 770 58 785 42"/>
+          <path d="M150 730 C190 690 225 710 200 740 C180 762 160 740 180 728 M850 730 C810 690 775 710 800 740 C820 762 840 740 820 728"/>
+        </g>
+      </svg>
+      <label class="photo p1" data-slot="0"><img alt=""><span class="hint">Foto 1<br>clique para adicionar</span><input type="file" accept="image/*"></label>
+      <label class="photo p2" data-slot="1"><img alt=""><span class="hint">Foto 2<br>clique para adicionar</span><input type="file" accept="image/*"></label>
+      <label class="photo p3" data-slot="2"><img alt=""><span class="hint">Foto 3<br>clique para adicionar</span><input type="file" accept="image/*"></label>
+      <label class="photo p4" data-slot="3"><img alt=""><span class="hint">Foto 4<br>clique para adicionar</span><input type="file" accept="image/*"></label>
+      <label class="photo p5" data-slot="4"><img alt=""><span class="hint">Foto 5<br>clique para adicionar</span><input type="file" accept="image/*"></label>
+      <label class="photo p6" data-slot="5"><img alt=""><span class="hint">Foto 6<br>clique para adicionar</span><input type="file" accept="image/*"></label>
+      <label class="photo p7" data-slot="6"><img alt=""><span class="hint">Foto 7<br>clique para adicionar</span><input type="file" accept="image/*"></label>
+      <label class="photo p8" data-slot="7"><img alt=""><span class="hint">Foto 8<br>clique para adicionar</span><input type="file" accept="image/*"></label>
+      <label class="photo p9" data-slot="8"><img alt=""><span class="hint">Foto 9<br>clique para adicionar</span><input type="file" accept="image/*"></label>
+      <label class="photo p10" data-slot="9"><img alt=""><span class="hint">Foto 10<br>clique para adicionar</span><input type="file" accept="image/*"></label>
+    </div>
+  </section>
+  <aside class="side">
+    <h2>Suas fotos</h2>
+    <p>Escolha uma foto para cada espaço. Você também pode clicar diretamente na moldura.</p>
+    <div class="slot-list" id="slotList"></div>
+    <div class="actions">
+      <button class="action" id="download">Baixar colagem em PNG</button>
+      <button class="action" id="reset">Limpar todas as fotos</button>
+    </div>
+    <p class="note">Dica: imagens verticais costumam preencher melhor as molduras. A colagem é montada no seu navegador.</p>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const cards=[...document.querySelectorAll('.photo')];
+const list=document.getElementById('slotList');
+cards.forEach((card,i)=>{
+  const btn=document.createElement('button');
+  btn.className='slot'; btn.textContent=`Foto ${i+1}`; btn.type='button';
+  btn.addEventListener('click',()=>card.querySelector('input').click());
+  list.appendChild(btn);
+  card.querySelector('input').addEventListener('change',e=>{
+    const file=e.target.files[0]; if(!file)return;
+    if(!file.type.startsWith('image/')){alert('Escolha um arquivo de imagem.');return;}
+    const url=URL.createObjectURL(file);
+    const image=card.querySelector('img');
+    image.onload=()=>URL.revokeObjectURL(url);
+    image.src=url; card.classList.add('has-image'); btn.classList.add('done');
+    btn.textContent=`✓ Foto ${i+1}`;
+  });
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  cards.forEach((card,i)=>{
+    card.querySelector('img').removeAttribute('src');
+    card.querySelector('input').value='';
+    card.classList.remove('has-image');
+    list.children[i].classList.remove('done');
+    list.children[i].textContent=`Foto ${i+1}`;
+  });
+});
+document.getElementById('download').addEventListener('click',async()=>{
+  const button=document.getElementById('download');
+  if(!window.html2canvas){alert('Não foi possível carregar a ferramenta de exportação. Verifique sua conexão e tente novamente.');return;}
+  button.disabled=true; button.textContent='Preparando imagem...';
+  try{
+    const stage=document.getElementById('stage');
+    const canvas=await html2canvas(stage,{scale:2,useCORS:true,backgroundColor:null});
+    const link=document.createElement('a');link.download='minha-colagem.png';link.href=canvas.toDataURL('image/png');link.click();
+  }catch(err){alert('Não foi possível gerar a imagem. Tente novamente.');}
+  button.disabled=false;button.textContent='Baixar colagem em PNG';
+});
+</script>
+</body>
+</html>
