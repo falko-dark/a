@@ -17,3 +17,6 @@ Site simples com 10 espaços de fotos em molduras estilo Polaroid, inspirado na 
 6. Aguarde a publicação. O GitHub mostrará o endereço do site nessa mesma tela.
 
 As fotos escolhidas não são enviadas para o GitHub nem para um servidor: ficam no navegador enquanto você monta a colagem. Para manter a privacidade, baixe o PNG antes de fechar ou atualizar a página.
+
+## Ajuste das fotos
+Selecione uma moldura na lista. Arraste a imagem dentro da Polaroid para reposicionar; use os controles de zoom e rotação para ajustar. A moldura externa permanece fixa. Clique em Centralizar ou Redefinir foto para corrigir o enquadramento.
