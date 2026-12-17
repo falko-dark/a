@@ -1,22 +1,19 @@
-# Moldura de colagem de fotos
+# Colagem Polaroid em A4 horizontal
 
-Site simples com 10 espaços de fotos em molduras estilo Polaroid, inspirado na imagem de referência.
+Site de colagem com 10 molduras Polaroid em duas fileiras (5 em cima e 5 embaixo), com proporções mais largas e menos esticadas.
 
-## Como testar
-1. Extraia o arquivo ZIP.
-2. Abra `index.html` no navegador.
-3. Clique em cada moldura (ou nos botões Foto 1–10) e escolha suas imagens.
-4. Clique em **Baixar colagem em PNG** para salvar a composição.
+## Recursos
+- Escolher uma imagem para cada uma das 10 molduras.
+- Arrastar a foto dentro da moldura para ajustar o enquadramento.
+- Ajustar zoom e rotação individualmente.
+- Centralizar ou redefinir cada foto.
+- Exportar em PNG no formato A4 horizontal, 300 DPI (3508 × 2480 px).
 
-## Como publicar gratuitamente no GitHub Pages
-1. Entre no GitHub e crie um repositório público, por exemplo `minha-colagem`.
-2. Envie o arquivo `index.html` para a raiz do repositório.
-3. Abra **Settings → Pages**.
-4. Em **Build and deployment**, selecione **Deploy from a branch**.
-5. Escolha a branch `main` e a pasta `/ (root)`, depois clique em **Save**.
-6. Aguarde a publicação. O GitHub mostrará o endereço do site nessa mesma tela.
+## Publicar no GitHub Pages
+1. Crie um repositório no GitHub.
+2. Envie o `index.html` para a raiz do repositório.
+3. Abra Settings → Pages.
+4. Em Build and deployment, selecione Deploy from a branch.
+5. Escolha a branch `main` e a pasta `/ (root)`, depois salve.
 
-As fotos escolhidas não são enviadas para o GitHub nem para um servidor: ficam no navegador enquanto você monta a colagem. Para manter a privacidade, baixe o PNG antes de fechar ou atualizar a página.
-
-## Ajuste das fotos
-Selecione uma moldura na lista. Arraste a imagem dentro da Polaroid para reposicionar; use os controles de zoom e rotação para ajustar. A moldura externa permanece fixa. Clique em Centralizar ou Redefinir foto para corrigir o enquadramento.
+As fotos são processadas no navegador e não são enviadas ao GitHub.

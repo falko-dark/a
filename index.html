@@ -16,7 +16,7 @@ h1{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 7px}
 header p{margin:0;color:#77685e;font-size:.95rem}
 main{width:min(1180px,96vw);margin:0 auto 38px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;align-items:start}
 .preview-wrap{background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 35px #4b342014}
-#stage{position:relative;width:100%;aspect-ratio:1536/1404;overflow:hidden;background:
+#stage{position:relative;width:100%;aspect-ratio:297/210;overflow:hidden;background:
  repeating-linear-gradient(90deg,#7d513a 0 5px,#b78362 5px 10px,#d1a184 10px 13px,#8b5e45 13px 17px);
  isolation:isolate}
 #stage:before{content:"";position:absolute;inset:0;z-index:0;background:
@@ -29,16 +29,16 @@ main{width:min(1180px,96vw);margin:0 auto 38px;display:grid;grid-template-column
 .photo .hint{position:absolute;inset:0 0 22% 0;display:flex;align-items:center;justify-content:center;color:#75665b;font-size:clamp(8px,1.2vw,15px);text-align:center;padding:8px;pointer-events:none}
 .photo.has-image .hint{display:none}
 .photo input{display:none}
-.p1{left:6%;top:8%;width:22%;height:27%;transform:rotate(6deg)}
-.p2{left:27%;top:5%;width:22%;height:27%;transform:rotate(-7deg)}
-.p3{left:48%;top:6%;width:22%;height:27%;transform:rotate(6deg)}
-.p4{left:70%;top:8%;width:22%;height:27%;transform:rotate(-7deg)}
-.p5{left:4%;top:33%;width:23%;height:34%;transform:rotate(-9deg)}
-.p6{left:26%;top:32%;width:23%;height:33%;transform:rotate(-4deg)}
-.p7{left:47%;top:32%;width:24%;height:34%;transform:rotate(6deg)}
-.p8{left:71%;top:35%;width:24%;height:34%;transform:rotate(8deg)}
-.p9{left:24%;top:64%;width:25%;height:31%;transform:rotate(-8deg)}
-.p10{left:52%;top:65%;width:25%;height:31%;transform:rotate(7deg)}
+.p1{left:1.2%;top:8%;width:18.2%;height:36%;transform:rotate(-2.5deg)}
+.p2{left:21.3%;top:7%;width:18.2%;height:36%;transform:rotate(1.8deg)}
+.p3{left:41.4%;top:8%;width:18.2%;height:36%;transform:rotate(-1.2deg)}
+.p4{left:61.5%;top:7%;width:18.2%;height:36%;transform:rotate(1.8deg)}
+.p5{left:81.6%;top:8%;width:18.2%;height:36%;transform:rotate(-2.5deg)}
+.p6{left:1.2%;top:55%;width:18.2%;height:36%;transform:rotate(2.5deg)}
+.p7{left:21.3%;top:54%;width:18.2%;height:36%;transform:rotate(-1.8deg)}
+.p8{left:41.4%;top:55%;width:18.2%;height:36%;transform:rotate(1.2deg)}
+.p9{left:61.5%;top:54%;width:18.2%;height:36%;transform:rotate(-1.8deg)}
+.p10{left:81.6%;top:55%;width:18.2%;height:36%;transform:rotate(2.5deg)}
 .side{background:#fff;border-radius:16px;padding:18px;box-shadow:0 8px 28px #4b342012;position:sticky;top:15px}
 .side h2{font-size:1rem;margin:0 0 8px}
 .side p{font-size:.85rem;color:#76685f;line-height:1.5;margin:0 0 14px}
@@ -98,7 +98,7 @@ button.action{border:0;border-radius:10px;padding:12px 14px;font:700 .9rem "DM S
       <div class="editor-actions"><button class="small-btn" id="center">Centralizar</button><button class="small-btn" id="resetPhoto">Redefinir foto</button></div>
     </section>
     <div class="actions">
-      <button class="action" id="download">Baixar colagem em PNG</button>
+      <button class="action" id="download">Baixar A4 em PNG (300 DPI)</button>
       <button class="action" id="reset">Limpar todas as fotos</button>
     </div>
     <p class="note">Dica: imagens verticais costumam preencher melhor as molduras. A colagem é montada no seu navegador.</p>
@@ -187,10 +187,12 @@ document.getElementById('download').addEventListener('click',async()=>{
   if(!window.html2canvas){alert('Não foi possível carregar a ferramenta de exportação. Verifique sua conexão e tente novamente.');return;}
   button.disabled=true;button.textContent='Preparando imagem...';
   try{
-    const canvas=await html2canvas(document.getElementById('stage'),{scale:2,useCORS:true,backgroundColor:null});
+    const stage=document.getElementById('stage');
+    const exportScale=3508/stage.clientWidth;
+    const canvas=await html2canvas(stage,{scale:exportScale,useCORS:true,backgroundColor:null});
     const link=document.createElement('a');link.download='minha-colagem.png';link.href=canvas.toDataURL('image/png');link.click();
   }catch(err){alert('Não foi possível gerar a imagem. Tente novamente.');}
-  button.disabled=false;button.textContent='Baixar colagem em PNG';
+  button.disabled=false;button.textContent='Baixar A4 em PNG (300 DPI)';
 });
 </script>
 </body>
